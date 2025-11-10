@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Conversión de Remesas</title>
+</head>
+<body>
+    <h2>Envío de Remesas - Casas de Cambio</h2>
+
+    <label>Emisor:</label>
+    <input type="text" id="emisor"><br><br>
+
+    <label>Beneficiario:</label>
+    <input type="text" id="beneficiario"><br><br>
+
+    <label>Monto en CLP:</label>
+    <input type="number" id="monto"><br><br>
+
+    <label>Moneda destino:</label>
+    <select id="moneda">
+        <option value="USD">Dólar (USD)</option>
+        <option value="EUR">Euro (EUR)</option>
+        <option value="VES">Bolívares (VES)</option>
+    </select><br><br>
+
+    <button onclick="calcular()">Calcular</button>
+
+    <h3>Resultado:</h3>
+    <div id="resultado"></div>
+
+<script>
+function calcular() {
+    let emisor = document.getElementById("emisor").value;
+    let beneficiario = document.getElementById("beneficiario").value;
+    let monto = Number(document.getElementById("monto").value);
+    let moneda = document.getElementById("moneda").value;
+
+    let comision = monto * 0.001;  // 0,10%
+    let montoNeto = monto - comision;
+    let tasa = 0;
+
+    // Tasas de ejemplo
+    if(moneda === "USD") tasa = 800;
+    if(moneda === "EUR") tasa = 900;
+    if(moneda === "VES") tasa = 0.002;
+
+    let convertido = montoNeto / tasa;
+
+    document.getElementById("resultado").innerHTML =
+        "Emisor: " + emisor + "<br>" +
+        "Beneficiario: " + beneficiario + "<br>" +
+        "Monto enviado: $" + monto + " CLP<br>" +
+        "Comisión: $" + comision.toFixed(0) + " CLP<br>" +
+        "Monto neto: $" + montoNeto.toFixed(0) + " CLP<br>" +
+        "Monto convertido: " + convertido.toFixed(2) + " " + moneda;
+}
+</script>
+
+</body>
+</html>
